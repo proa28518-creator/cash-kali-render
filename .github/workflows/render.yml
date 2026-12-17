@@ -11,6 +11,10 @@ on:
         description: "Caption language for whisper (auto = detect)"
         required: false
         default: "ar"
+      shards:
+        description: "Number of parallel render shards"
+        required: false
+        default: "20"
       half:
         description: "Half size fast preview"
         type: boolean
@@ -18,49 +22,136 @@ on:
         default: false
 
 jobs:
-  render:
+  timing:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      timed: ${{ steps.w.outputs.timed }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: engine/package-lock.json
-
-      - name: install engine
+      - id: w
         run: |
           cd engine
           rm -f .npmrc
           npm ci --no-audit --no-fund
-
-      - name: word timing when a voice file exists
-        run: |
-          cd engine
           STORY="../My Cartoons/${{ inputs.story }}"
           if compgen -G "$STORY/voice.*" > /dev/null; then
             node tools/whisper.mjs
             node cartoon.mjs time "${{ inputs.story }}" "${{ inputs.lang }}"
+            echo "timed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "no voice file - using estimated timing"
+            echo "no voice file - estimated timing"
+            echo "timed=false" >> "$GITHUB_OUTPUT"
           fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timing
+          if-no-files-found: ignore
+          path: My Cartoons/${{ inputs.story }}/words.json
 
-      - name: render
+  meta:
+    needs: timing
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: m
         run: |
           cd engine
-          if [ "${{ inputs.half }}" = "true" ]; then
-            node cartoon.mjs render "${{ inputs.story }}" --half
-          else
-            node cartoon.mjs render "${{ inputs.story }}"
-          fi
+          DUR=$(node cartoon.mjs dur "${{ inputs.story }}")
+          N=${{ inputs.shards }}
+          MATRIX=$(node -e "
+            const dur = Number(process.argv[1]), n = Number(process.argv[2]);
+            const inc = [];
+            for (let i = 0; i < n; i++) {
+              inc.push({shard: i, from: +(dur * i / n).toFixed(3), to: +(dur * (i + 1) / n).toFixed(3)});
+            }
+            process.stdout.write(JSON.stringify({include: inc}));
+          " "$DUR" "$N")
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
 
+  shard:
+    needs: [timing, meta]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.meta.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: |
+          cd engine
+          rm -f .npmrc
+          npm ci --no-audit --no-fund
+      - if: ${{ needs.timing.outputs.timed == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: timing
+          path: My Cartoons/${{ inputs.story }}
+      - name: render shard ${{ matrix.shard }}
+        run: |
+          cd engine
+          HALF=""
+          if [ "${{ inputs.half }}" = "true" ]; then HALF="--half"; fi
+          node cartoon.mjs render "${{ inputs.story }}" $HALF --from ${{ matrix.from }} --to ${{ matrix.to }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: engine/.cache/*.mp4
+
+  final:
+    needs: [timing, shard]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: |
+          cd engine
+          rm -f .npmrc
+          npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+      - name: concat shards in order
+        run: |
+          node -e "
+            const fs = require('fs'), path = require('path');
+            const files = [];
+            for (const d of fs.readdirSync('shards')) {
+              const dir = path.join('shards', d);
+              if (!fs.statSync(dir).isDirectory()) continue;
+              for (const f of fs.readdirSync(dir)) {
+                if (f.endsWith('.mp4') && !f.includes('-half')) files.push(path.resolve(dir, f));
+              }
+            }
+            files.sort((a, b) => parseInt(a.match(/shard-(\d+)/)[1]) - parseInt(b.match(/shard-(\d+)/)[1]));
+            if (!files.length) { console.error('no shard files'); process.exit(1); }
+            fs.writeFileSync('shards/list.txt', files.map(f => 'file ' + JSON.stringify(f)).join('\n'));
+            console.log(files.length, 'shards concatenated in order');
+          "
+          ffmpeg -y -f concat -safe 0 -i shards/list.txt -c copy "engine/.cache/${{ inputs.story }}.mp4"
       - name: mix sound and write the film
         run: |
           cd engine
-          node cartoon.mjs sound "${{ inputs.story }}" || echo "sound mix skipped (no voice?)"
-
+          node cartoon.mjs sound "${{ inputs.story }}" || echo "sound mix skipped"
       - uses: actions/upload-artifact@v4
         with:
           name: film
