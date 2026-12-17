@@ -20,7 +20,7 @@ process.chdir(HERE);
 const flag = n => { const i = rest.indexOf('--' + n); if (i < 0) return undefined; const v = rest[i + 1]; return v && !v.startsWith('--') ? v : true; }, args = rest.filter((a, i) => !a.startsWith('--') && !(i && ['from', 'to', 'height', 'side', 'neck'].includes(rest[i - 1].replace('--', ''))));
 const say = (...a) => console.log(...a), stop = m => { console.error('\nSTOP: ' + m); process.exit(1); };
 if (cmd === 'help') { say(fs.readFileSync(path.join(HERE, 'cartoon.mjs'), 'utf8').split('\n').slice(0, 13).map(l => l.slice(3)).join('\n')); process.exit(0); }
-if (!fs.existsSync(path.join(HERE, 'node_modules', 'remotion')) && cmd !== 'doctor') stop('The studio is not installed yet. Run the setup first (engine/setup.ps1 on Windows, engine/setup.sh on Mac).');
+if (!fs.existsSync(path.join(HERE, 'node_modules', 'remotion')) && cmd !== 'doctor' && cmd !== 'dur') stop('The studio is not installed yet. Run the setup first (engine/setup.ps1 on Windows, engine/setup.sh on Mac).');
 const ffBin = () => { if (process.platform !== 'android') return null; const f = ['/data/user/0/ai.antigem/files/usr/bin/ffmpeg', '/data/data/com.termux/files/usr/bin/ffmpeg'].find(p => { try { fs.accessSync(p, fs.constants.X_OK); return true; } catch { return false; } }); return f || 'ffmpeg'; };
 const ffmpeg = (...a) => { const sys = ffBin(); const r = sys ? spawnSync(sys, ['-v', 'error', '-y', ...a], {encoding: 'utf8', maxBuffer: 1e9}) : spawnSync(process.execPath, [path.join(HERE, 'node_modules/@remotion/cli/remotion-cli.js'), 'ffmpeg', '-v', 'error', '-y', ...a], {cwd: HERE, encoding: 'utf8', maxBuffer: 1e9}); if (r.status !== 0) throw new Error('ffmpeg: ' + (r.stderr || r.stdout).slice(-600)); };
 
