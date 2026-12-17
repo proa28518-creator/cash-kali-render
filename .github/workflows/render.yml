@@ -110,52 +110,38 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: shard-${{ matrix.shard }}
-          path: engine/.cache/*.mp4
+          path: My Cartoons/${{ inputs.story }}/part-*.mp4
 
   final:
     needs: [timing, shard]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: engine/package-lock.json
-      - run: |
-          cd engine
-          rm -f .npmrc
-          npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with:
           pattern: shard-*
           path: shards
-      - name: concat shards in order
+      - name: concat parts in order
         run: |
           node -e "
             const fs = require('fs'), path = require('path');
             const files = [];
-            for (const d of fs.readdirSync('shards')) {
-              const dir = path.join('shards', d);
-              if (!fs.statSync(dir).isDirectory()) continue;
-              for (const f of fs.readdirSync(dir)) {
-                if (f.endsWith('.mp4') && !f.includes('-half')) files.push(path.resolve(dir, f));
+            const walk = (d) => {
+              for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+                const p = path.join(d, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (/^part-[\d.]+-.*\.mp4$/.test(e.name)) files.push(p);
               }
-            }
-            files.sort((a, b) => parseInt(a.match(/shard-(\d+)/)[1]) - parseInt(b.match(/shard-(\d+)/)[1]));
-            if (!files.length) { console.error('no shard files'); process.exit(1); }
-            fs.writeFileSync('shards/list.txt', files.map(f => 'file ' + JSON.stringify(f)).join('\n'));
-            console.log(files.length, 'shards concatenated in order');
+            };
+            walk('shards');
+            files.sort((a, b) => parseFloat(path.basename(a).match(/part-([\d.]+)-/)[1]) - parseFloat(path.basename(b).match(/part-([\d.]+)-/)[1]));
+            if (!files.length) { console.error('no part files'); process.exit(1); }
+            fs.writeFileSync('shards/list.txt', files.map(f => 'file ' + JSON.stringify(path.resolve(f))).join('\n'));
+            console.log(files.length, 'parts concatenated in order');
           "
-          ffmpeg -y -f concat -safe 0 -i shards/list.txt -c copy "engine/.cache/${{ inputs.story }}.mp4"
-      - name: mix sound and write the film
-        run: |
-          cd engine
-          node cartoon.mjs sound "${{ inputs.story }}" || echo "sound mix skipped"
+          ffmpeg -y -f concat -safe 0 -i shards/list.txt -c copy "My Cartoons/${{ inputs.story }}/${{ inputs.story }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: film
           if-no-files-found: error
-          path: |
-            My Cartoons/${{ inputs.story }}/*.mp4
-            engine/.cache/*.mp4
+          path: My Cartoons/${{ inputs.story }}/${{ inputs.story }}.mp4
