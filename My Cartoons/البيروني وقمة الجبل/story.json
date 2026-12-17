@@ -1,0 +1,951 @@
+{
+ "title": "البيروني وقمة الجبل",
+ "music": [
+  {
+   "play": "adventure"
+  },
+  {
+   "shot": 27,
+   "play": "warm"
+  }
+ ],
+ "ending": 2,
+ "places": {
+  "samat": {
+   "kind": "open",
+   "look": "night",
+   "ground": "#12183a",
+   "clouds": false,
+   "layers": [],
+   "objects": [
+    {
+     "item": "satellite",
+     "x": -160,
+     "z": 2600,
+     "y": 1500,
+     "size": 1.3
+    }
+   ]
+  },
+  "qamar": {
+   "kind": "open",
+   "look": "night",
+   "ground": "#0e1430",
+   "clouds": false,
+   "layers": [],
+   "objects": [
+    {
+     "item": "moon",
+     "x": 150,
+     "z": 3800,
+     "y": 2300,
+     "size": 2.4
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "say": "سنة 1019 تقريبًا.. واحد غريب بيطلع قمة جبل في بلاد الهند،",
+   "place": "mountains",
+   "look": "dawn",
+   "title": {
+    "text": [
+     "بلاد الهند",
+     "1019م"
+    ],
+    "on": "start+0.4"
+   },
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "walk"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "rise",
+    "size": "wide",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "في إيده آلة دائرية صغيرة، وقرر يقيس بيها كوكب الأرض كله.",
+   "place": "mountains",
+   "look": "dawn",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar",
+     "how": "appear",
+     "on": "آلة"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar",
+    "then": [
+     {
+      "on": "كوكب",
+      "size": "detail",
+      "focus": "astrolabe"
+     }
+    ]
+   }
+  },
+  {
+   "say": "ده أبو الريحان البيروني..",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "camera": {
+    "move": "orbit",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "جاي من خوارزم، بعيد أوي عن الهند.",
+   "place": "old-city",
+   "look": "dusk",
+   "enter": "whip-back",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "walk-left"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "سنة 1017 سافر مع جيش السلطان محمود،",
+   "place": "desert",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "colonel",
+     "at": "center",
+     "face": "calm"
+    },
+    {
+     "who": "soldier",
+     "at": "behind-left",
+     "face": "calm"
+    },
+    {
+     "who": "helmet-soldier",
+     "at": "behind-right",
+     "face": "calm"
+    },
+    {
+     "who": "scholar",
+     "at": "back-left",
+     "face": "calm",
+     "does": [
+      "walk"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "slide",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "بس مش عشان يحارب.. لا، ده راح عشان يدرس.",
+   "place": "camp",
+   "look": "dusk",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    },
+    {
+     "who": "colonel",
+     "at": "back-right",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "book",
+     "at": "scholar",
+     "how": "appear",
+     "on": "يدرس"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "اتعلم السنسكريتية وقرأ كتب الهنود بلغتها الأصلية،",
+   "place": "village",
+   "look": "day",
+   "enter": "whip",
+   "scenery": [
+    {
+     "item": "palm",
+     "x": -520,
+     "z": 900
+    },
+    {
+     "item": "hut",
+     "x": 640,
+     "z": 1500
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "lean"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "item": "book",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "drift",
+    "size": "medium"
+   }
+  },
+  {
+   "say": "لحد ما سموه بحر العلم.",
+   "place": "village",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    },
+    {
+     "who": "old-farmer",
+     "at": "behind-left",
+     "face": "calm",
+     "does": [
+      "nod@بحر"
+     ]
+    },
+    {
+     "who": "village-woman",
+     "at": "behind-right",
+     "face": "calm",
+     "does": [
+      "nod@بحر"
+     ]
+    }
+   ],
+   "fx": [
+    "sparkles@بحر"
+   ],
+   "camera": {
+    "move": "pull",
+    "size": "full"
+   }
+  },
+  {
+   "say": "قبل منه، العلماء كانوا بيقيسوا الأرض بالسفر.",
+   "place": "desert",
+   "look": "day",
+   "enter": "whip-back",
+   "cast": [
+    {
+     "who": "drifter",
+     "at": "left",
+     "face": "calm",
+     "does": [
+      "walk-left"
+     ]
+    },
+    {
+     "who": "red-beard",
+     "at": "right",
+     "face": "calm",
+     "does": [
+      "walk-left"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "follow",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "فريق الخليفة المأمون فضلوا يمشوا في الصحراء سنين،",
+   "place": "desert",
+   "look": "day",
+   "enter": {
+    "kind": "passer",
+    "who": "helmet-soldier"
+   },
+   "cast": [
+    {
+     "who": "helmet-soldier",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "walk-left"
+     ]
+    },
+    {
+     "who": "soldier",
+     "at": "behind-left",
+     "face": "calm"
+    },
+    {
+     "who": "cavalry-soldier",
+     "at": "behind-right",
+     "face": "calm"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "camera": {
+    "move": "slide",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "شمال وجنوب،",
+   "place": "desert",
+   "look": "fire",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "cavalry-soldier",
+     "at": "left",
+     "face": "calm",
+     "does": [
+      "walk"
+     ]
+    },
+    {
+     "who": "helmet-soldier",
+     "at": "right",
+     "face": "calm",
+     "does": [
+      "walk"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "slide-back",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "لحد ما زاوية الشمس اتغيرت درجة واحدة.",
+   "place": "desert",
+   "look": "fire",
+   "enter": "whip-up",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "back",
+     "face": "calm"
+    }
+   ],
+   "camera": {
+    "move": "low",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "بس البيروني كان عايز طريقة أسرع: جبل واحد وزاوية واحدة.",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip-back",
+   "scenery": [
+    {
+     "item": "peak",
+     "x": -250,
+     "z": 3600,
+     "size": 1.7
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "right",
+     "face": "calm"
+    }
+   ],
+   "camera": {
+    "move": "low",
+    "size": "wide",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "أول حاجة، عرف ارتفاع الجبل.",
+   "place": "plains",
+   "look": "day",
+   "enter": "whip",
+   "scenery": [
+    {
+     "item": "mountain",
+     "x": 260,
+     "z": 5200,
+     "size": 1.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "in",
+    "size": "medium"
+   }
+  },
+  {
+   "say": "غرس رمحين في السهل بمسافة معلومة،",
+   "place": "plains",
+   "look": "day",
+   "enter": "whip",
+   "scenery": [
+    {
+     "item": "mountain",
+     "x": 260,
+     "z": 5200,
+     "size": 1.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "back",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "stake",
+     "at": [
+      -430,
+      700
+     ],
+     "how": "drop",
+     "on": "رمحين"
+    },
+    {
+     "item": "stake",
+     "at": [
+      400,
+      780
+     ],
+     "how": "drop",
+     "on": "رمحين+0.5"
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "وقاس زاوية القمة من كل رمح،",
+   "place": "plains",
+   "look": "day",
+   "enter": "whip",
+   "scenery": [
+    {
+     "item": "mountain",
+     "x": 260,
+     "z": 5200,
+     "size": 1.3
+    },
+    {
+     "item": "stake",
+     "x": -430,
+     "z": 700
+    },
+    {
+     "item": "stake",
+     "x": 400,
+     "z": 780
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "left",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "slide",
+    "size": "medium"
+   }
+  },
+  {
+   "say": "وبقوانين المثلثات طلع الارتفاع 652 ذراع.",
+   "place": "plains",
+   "look": "dusk",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "book",
+     "at": "scholar"
+    }
+   ],
+   "number": {
+    "value": 652,
+    "after": " ذراع",
+    "on": "الارتفاع",
+    "land": "652"
+   },
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "طلع القمة لوحده،",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip-up",
+   "scenery": [
+    {
+     "item": "peak",
+     "x": -300,
+     "z": 3000,
+     "size": 1.8
+    }
+   ],
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "walk-left"
+     ]
+    }
+   ],
+   "camera": {
+    "move": "follow",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "رفع الآلة لعينه،",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "pose": "side"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar",
+     "how": "rise",
+     "on": "رفع"
+    }
+   ],
+   "camera": {
+    "move": "in",
+    "size": "close",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "وبص على الأفق اللي كان تحت مستوى عينه،",
+   "place": "mountains",
+   "look": "day",
+   "enter": {
+    "kind": "dive",
+    "into": "astrolabe"
+   },
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "pose": "side"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "الزاوية كانت 34 دقيقة..",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "pose": "side"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar"
+    }
+   ],
+   "number": {
+    "value": 34,
+    "after": " دقيقة",
+    "on": "الزاوية",
+    "land": "34"
+   },
+   "camera": {
+    "move": "push",
+    "size": "detail",
+    "focus": "astrolabe"
+   }
+  },
+  {
+   "say": "يعني أقل من نص درجة!",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "camera": {
+    "move": "in",
+    "size": "close",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "بس الزاوية دي صغيرة جداً،",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "astrolabe",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "size": "detail",
+    "focus": "astrolabe"
+   }
+  },
+  {
+   "say": "وغلطة دقيقة واحدة ممكن تفرق في الرقم مئات الكيلومترات.",
+   "place": "mountains",
+   "look": "day",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": [
+      "calm",
+      "shock@مئات"
+     ]
+    }
+   ],
+   "fx": [
+    "shake@مئات"
+   ],
+   "camera": {
+    "move": "in",
+    "size": "close",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "في الآخر، رسم مثلث واحد:",
+   "place": "mountains",
+   "look": "night",
+   "enter": "dark",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "does": [
+      "lean"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "item": "book",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "drift",
+    "size": "medium"
+   }
+  },
+  {
+   "say": "رأسه مركز الأرض، وعينه فوق القمة، وطرفه عند الأفق.",
+   "place": "mountains",
+   "look": "night",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "back",
+     "face": "calm",
+     "size": 0.6
+    }
+   ],
+   "camera": {
+    "move": "slide",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "حسبها مرة واحدة، وطلع النتيجة:",
+   "place": "mountains",
+   "look": "night",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "props": [
+    {
+     "item": "book",
+     "at": "scholar"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "نص قطر الأرض حوالي 6340 كيلومتر.",
+   "place": "mountains",
+   "look": "dawn",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": [
+      "calm",
+      "shock@6340"
+     ]
+    }
+   ],
+   "number": {
+    "value": 6340,
+    "after": " كم",
+    "on": "نص",
+    "land": "6340"
+   },
+   "fx": [
+    "sparkles@6340"
+   ],
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "القياس الحديث بالأقمار الصناعية بيقول 6371 كيلومتر.",
+   "place": "samat",
+   "look": "night",
+   "enter": "flash",
+   "number": {
+    "value": 6371,
+    "after": " كم",
+    "on": "الصناعية",
+    "land": "6371"
+   },
+   "camera": {
+    "move": "drift",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "يعني الفرق أقل من واحد في المية!",
+   "place": "mountains",
+   "look": "dawn",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm"
+    }
+   ],
+   "number": {
+    "value": 1,
+    "after": "%",
+    "on": "الفرق",
+    "land": "واحد"
+   },
+   "camera": {
+    "move": "in",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "من غير أقمار صناعية، ومن غير سفر..",
+   "place": "mountains",
+   "look": "dawn",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "size": 0.75
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "هو جبل واحد، وزاوية واحدة.",
+   "place": "mountains",
+   "look": "dawn",
+   "enter": "whip",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "size": 0.7
+    }
+   ],
+   "camera": {
+    "move": "high",
+    "size": "wide"
+   }
+  },
+  {
+   "say": "الراجل اللي قاس الأرض من فوق قمة جبل..",
+   "place": "mountains",
+   "look": "moon",
+   "enter": "fade",
+   "cast": [
+    {
+     "who": "scholar",
+     "at": "center",
+     "face": "calm",
+     "pose": "turn"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "size": "medium",
+    "focus": "scholar"
+   }
+  },
+  {
+   "say": "النهارده فيه فوهة على سطح القمر شايلة اسمه.",
+   "place": "qamar",
+   "look": "night",
+   "enter": "slow-fade",
+   "camera": {
+    "move": "push",
+    "size": "wide"
+   }
+  }
+ ]
+}
