@@ -1,0 +1,12 @@
+{
+ "label": "Thin rider in a green shirt",
+ "height": 1140,
+ "side": "right",
+ "legs": true,
+ "poses": {
+  "front": {
+   "w": 886,
+   "h": 2664
+  }
+ }
+}

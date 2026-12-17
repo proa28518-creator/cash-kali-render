@@ -1,0 +1,28 @@
+{
+  "title": "الذي لا ينحني",
+  "music": [{"play": "sad"}, {"shot": 4, "play": "tense"}],
+  "shots": [
+    {"say": "في قلب الصحراء الواسعة، حيث لا ترحم الشمس أحداً، عاش فتى اسمه سالم.", "place": "desert", "look": "dusk", "title": {"text": ["الذي لا ينحني"], "on": "start+0.4"},
+     "cast": [{"who": "salem", "at": "center", "face": "calm"}],
+     "camera": {"move": "in", "size": "full"}},
+    {"say": "سالم لم يكن الأقوى، ولم يكن الأذكى. لكنه كان يتمنى أن يصبح فارساً يحمي قريته.", "place": "farm", "look": "day", "enter": "whip",
+     "cast": [{"who": "salem", "at": "center", "face": "calm"}, {"who": "mother", "at": "behind-left", "face": "calm"}],
+     "camera": {"move": "push", "size": "medium"}},
+    {"say": "وفي ليلة العاصفة، جاءت العصابة وسرقت آخر أكواب الماء. وبكت القرية بأكملها.", "place": "plains", "look": "night", "enter": "dark", "fx": ["rain", "lightning", "shake"],
+     "cast": [{"who": "gang-leader", "face": "angry"}, {"who": "drifter", "at": "behind-right", "face": "calm"}],
+     "camera": {"move": "rise", "size": "wide"}},
+    {"say": "لكن سالم لم يبكِ. قام من مكانه، وأمسك بسيفه القديم.", "place": "farm", "look": "night", "enter": "whip",
+     "cast": [{"who": "salem", "at": "center", "face": ["calm", "angry@يبكِ"]}],
+     "camera": {"move": "push", "size": "close"}},
+    {"say": "مشى ثلاثة أيام بلا ماء. سقط ثلاث مرات. ونهض ثلاث مرات.", "place": "desert", "look": "fire",
+     "cast": [{"who": "salem", "at": "center", "does": ["walk"], "face": "calm"}],
+     "camera": {"move": "follow", "size": "full"}},
+    {"say": "وفي فجر اليوم الرابع، رأى نخلة واحدة... تحتها عين ماء صافية.", "place": "desert", "look": "dawn", "enter": "smoke",
+     "scenery": [{"item": "tree", "x": 0, "z": 900, "size": 1.3}],
+     "cast": [{"who": "salem", "at": "center", "face": ["calm", "shock@نخلة"]}],
+     "camera": {"move": "orbit", "size": "medium"}},
+    {"say": "عاد سالم وقريته ترقب. وزع الماء عليهم، وقال جملة واحدة: القوي ليس من لا يسقط... بل من ينهض من أجل الجميع.", "place": "farm", "look": "dusk", "enter": "whip",
+     "cast": [{"who": "salem", "at": "center", "face": "calm"}, {"who": "mother", "at": "behind-left", "face": "calm"}, {"who": "old-farmer", "at": "behind-right", "face": "calm"}],
+     "camera": {"move": "pull", "size": "full", "then": [{"on": "يسقط", "size": "medium", "focus": "salem"}]}}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "label": "Huge rider in a red shirt",
+ "height": 1200,
+ "side": "right",
+ "legs": true,
+ "poses": {
+  "front": {
+   "w": 1656,
+   "h": 2602
+  }
+ }
+}

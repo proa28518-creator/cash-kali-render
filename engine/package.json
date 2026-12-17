@@ -1,0 +1,28 @@
+{
+  "name": "cartoon-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cartoon": "node cartoon.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/baloo-bhaijaan-2": "^5.3.1",
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/jost": "5.2.8",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "@remotion/install-whisper-cpp": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.547",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  }
+}

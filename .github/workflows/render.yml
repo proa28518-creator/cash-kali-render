@@ -1,0 +1,70 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story folder inside My Cartoons"
+        required: true
+        default: "الذي لا ينحني"
+      lang:
+        description: "Caption language for whisper (auto = detect)"
+        required: false
+        default: "ar"
+      half:
+        description: "Half size fast preview"
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - name: install engine
+        run: |
+          cd engine
+          rm -f .npmrc
+          npm ci --no-audit --no-fund
+
+      - name: word timing when a voice file exists
+        run: |
+          cd engine
+          STORY="../My Cartoons/${{ inputs.story }}"
+          if compgen -G "$STORY/voice.*" > /dev/null; then
+            node tools/whisper.mjs
+            node cartoon.mjs time "${{ inputs.story }}" "${{ inputs.lang }}"
+          else
+            echo "no voice file - using estimated timing"
+          fi
+
+      - name: render
+        run: |
+          cd engine
+          if [ "${{ inputs.half }}" = "true" ]; then
+            node cartoon.mjs render "${{ inputs.story }}" --half
+          else
+            node cartoon.mjs render "${{ inputs.story }}"
+          fi
+
+      - name: mix sound and write the film
+        run: |
+          cd engine
+          node cartoon.mjs sound "${{ inputs.story }}" || echo "sound mix skipped (no voice?)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          if-no-files-found: error
+          path: |
+            My Cartoons/${{ inputs.story }}/*.mp4
+            engine/.cache/*.mp4
