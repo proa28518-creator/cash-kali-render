@@ -42,6 +42,7 @@ jobs:
           if compgen -G "$STORY/voice.*" > /dev/null; then
             node tools/whisper.mjs
             node cartoon.mjs time "${{ inputs.story }}" "${{ inputs.lang }}"
+            node tools/align-words.mjs "${{ inputs.story }}"
             echo "timed=true" >> "$GITHUB_OUTPUT"
           else
             echo "no voice file - estimated timing"
