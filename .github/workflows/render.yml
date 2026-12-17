@@ -125,22 +125,23 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: concat parts in order
         run: |
-          node -e "
-            const fs = require('fs'), path = require('path');
-            const files = [];
-            const walk = (d) => {
-              for (const e of fs.readdirSync(d, {withFileTypes: true})) {
-                const p = path.join(d, e.name);
-                if (e.isDirectory()) walk(p);
-                else if (/^part-[\d.]+-.*\.mp4$/.test(e.name)) files.push(p);
-              }
-            };
-            walk('shards');
-            files.sort((a, b) => parseFloat(path.basename(a).match(/part-([\d.]+)-/)[1]) - parseFloat(path.basename(b).match(/part-([\d.]+)-/)[1]));
-            if (!files.length) { console.error('no part files'); process.exit(1); }
-            fs.writeFileSync('shards/list.txt', files.map(f => "file '" + path.resolve(f) + "'").join('\n'));
-            console.log(files.length, 'parts concatenated in order');
-          "
+          cat > build-list.cjs <<'EOF'
+          const fs = require('fs'), path = require('path');
+          const files = [];
+          const walk = (d) => {
+            for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+              const p = path.join(d, e.name);
+              if (e.isDirectory()) walk(p);
+              else if (/^part-[\d.]+-.*\.mp4$/.test(e.name)) files.push(p);
+            }
+          };
+          walk('shards');
+          files.sort((a, b) => parseFloat(path.basename(a).match(/part-([\d.]+)-/)[1]) - parseFloat(path.basename(b).match(/part-([\d.]+)-/)[1]));
+          if (!files.length) { console.error('no part files'); process.exit(1); }
+          fs.writeFileSync('shards/list.txt', files.map(f => "file '" + path.resolve(f) + "'").join('\n'));
+          console.log(files.length, 'parts concatenated in order');
+          EOF
+          node build-list.cjs
           ffmpeg -y -f concat -safe 0 -i shards/list.txt -c copy "My Cartoons/${{ inputs.story }}/${{ inputs.story }}.mp4"
       - uses: actions/upload-artifact@v4
         with:
