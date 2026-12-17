@@ -121,6 +121,8 @@ jobs:
         with:
           pattern: shard-*
           path: shards
+      - name: install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: concat parts in order
         run: |
           node -e "
